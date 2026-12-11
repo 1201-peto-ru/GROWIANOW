@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101729">
+<meta name="description" content="GROWIANOW - ニュース、ゲーム、動画、天気、スポーツ、音楽、学習を一つに。">
+<title>GROWIANOW - All in One</title>
+<style>
+:root {
+  --bg:#0b1120; --panel:#131e32; --panel2:#1b2941;
+  --text:#f3f6ff; --muted:#9eacc4; --accent:#6d8cff;
+  --border:#283751;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,"Noto Sans JP",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#101729ee;
+backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header{max-width:1250px;margin:auto;padding:15px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px;
+color:white;cursor:pointer}
+.logo span{color:#7f9aff}
+.search{background:var(--panel2);border:1px solid var(--border);
+color:white;border-radius:12px;padding:12px;width:min(360px,45vw)}
+.layout{max-width:1250px;margin:auto;padding:22px 18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:15px}
+.navbtn{white-space:nowrap;border:1px solid var(--border);
+background:var(--panel);color:var(--muted);padding:11px 15px;
+border-radius:10px}
+.navbtn.active,.navbtn:hover{background:var(--accent);
+color:white;border-color:var(--accent)}
+.hero{background:linear-gradient(120deg,#253e83,#573d9b);
+border-radius:22px;padding:35px;margin-bottom:25px}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 12px}
+.hero p{color:#e0e7ff;line-height:1.8}
+.section-title{font-size:23px;margin:25px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:16px;padding:18px;min-width:0}
+.card h3{margin:0 0 9px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.category{cursor:pointer;transition:.2s}
+.category:hover{transform:translateY(-3px);border-color:var(--accent)}
+.icon{font-size:28px;margin-bottom:12px}
+.primary{background:var(--accent);color:white;border:0;
+border-radius:10px;padding:11px 15px}
+.secondary{background:var(--panel2);color:white;
+border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+a{color:#9bb2ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.article{padding:14px 0;border-bottom:1px solid var(--border)}
+.article h3{font-size:16px;line-height:1.5;margin:0 0 7px}
+.article small{color:var(--muted)}
+.status{color:var(--muted);font-size:13px;margin:12px 0}
+input,select{background:var(--panel2);border:1px solid var(--border);
+color:white;border-radius:9px;padding:11px;max-width:100%}
+.tool-input{width:100%;margin:8px 0}
+.result{font-size:22px;font-weight:bold;margin:15px 0}
+footer{text-align:center;color:var(--muted);padding:35px 15px;
+border-top:1px solid var(--border);margin-top:45px}
+.hidden{display:none!important}
+.game-icon{font-size:35px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+ .header{flex-wrap:wrap}
+ .search{width:100%}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:25px 20px}
+ .layout{padding:15px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header">
+  <div class="logo" onclick="showPage('home')">GROWIA<span>NOW</span></div>
+  <input id="globalSearch" class="search"
+   placeholder="サイト内検索..." onkeydown="if(event.key==='Enter')searchAll()">
+ </div>
+</header>
+
+<main class="layout">
+<nav id="navigation">
+ <button class="navbtn active" data-page="home">🏠 ホーム</button>
+ <button class="navbtn" data-page="news">📰 ニュース</button>
+ <button class="navbtn" data-page="games">🎮 ゲーム</button>
+ <button class="navbtn" data-page="videos">🎬 動画</button>
+ <button class="navbtn" data-page="tools">🛠 ツール</button>
+ <button class="navbtn" data-page="weather">🌤 天気</button>
+ <button class="navbtn" data-page="sports">⚽ スポーツ</button>
+ <button class="navbtn" data-page="music">🎵 音楽</button>
+ <button class="navbtn" data-page="learn">📚 学習</button>
+</nav>
+
+<section id="home" class="page">
+ <div class="hero">
+  <h1>Everything in One Place.</h1>
+  <p>ニュース、ゲーム、動画、音楽、学習。<br>
+  インターネットの情報を一つの場所に。</p>
+  <button class="primary" onclick="showPage('news')">最新ニュースを見る →</button>
+ </div>
+
+ <h2 class="section-title">カテゴリー</h2>
+ <div class="grid">
+  <div class="card category" onclick="showPage('news')"><div class="icon">📰</div><h3>ニュース</h3><p>国内・海外の最新情報</p></div>
+  <div class="card category" onclick="showPage('games')"><div class="icon">🎮</div><h3>ゲーム</h3><p>ブラウザゲームを探す</p></div>
+  <div class="card category" onclick="showPage('videos')"><div class="icon">🎬</div><h3>動画</h3><p>動画コンテンツを探す</p></div>
+  <div class="card category" onclick="showPage('tools')"><div class="icon">🛠</div><h3>便利ツール</h3><p>日常で使える機能</p></div>
+  <div class="card category" onclick="showPage('weather')"><div class="icon">🌤</div><h3>天気</h3><p>現在の天気と週間予報</p></div>
+  <div class="card category" onclick="showPage('sports')"><div class="icon">⚽</div><h3>スポーツ</h3><p>スポーツ情報を探す</p></div>
+  <div class="card category" onclick="showPage('music')"><div class="icon">🎵</div><h3>音楽</h3><p>楽曲・アーティスト検索</p></div>
+  <div class="card category" onclick="showPage('learn')"><div class="icon">📚</div><h3>学習</h3><p>知識を身につける</p></div>
+ </div>
+
+ <h2 class="section-title">最新ニュース</h2>
+ <div class="card">
+  <div id="homeNews" class="status">ニュースを取得しています...</div>
+  <button class="secondary" onclick="showPage('news')">ニュース一覧へ →</button>
+ </div>
+
+ <h2 class="section-title">便利なサービス</h2>
+ <div class="grid">
+  <div class="card"><h3>🔍 Google検索</h3><a href="https://www.google.com/" target="_blank" rel="noopener">開く →</a></div>
+  <div class="card"><h3>▶ YouTube</h3><a href="https://www.youtube.com/" target="_blank" rel="noopener">開く →</a></div>
+  <div class="card"><h3>🎮 itch.io</h3><a href="https://itch.io/games" target="_blank" rel="noopener">ゲームを探す →</a></div>
+  <div class="card"><h3>📖 Wikipedia</h3><a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">開く →</a></div>
+ </div>
+</section>
+
+<section id="news" class="page hidden">
+ <h1>📰 ニュース</h1>
+ <p class="status">外部のニュース配信元から記事情報を取得します。</p>
+ <div class="actions">
+  <button class="secondary" onclick="loadNews()">↻ 更新</button>
+  <a class="secondary" href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHKニュース</a>
+ </div>
+ <div id="newsList" class="card" style="margin-top:15px">読み込み中...</div>
+</section>
+
+<section id="games" class="page hidden">
+ <h1>🎮 ゲーム</h1>
+ <p>外部のゲーム配信サイトからゲームを探せます。</p>
+ <div class="grid">
+  <div class="card"><div class="game-icon">🕹️</div><h3>Poki</h3><p>ブラウザで遊べるゲーム</p><a href="https://poki.com/" target="_blank" rel="noopener">ゲームを探す →</a></div>
+  <div class="card"><div class="game-icon">🎲</div><h3>itch.io</h3><p>インディーゲーム</p><a href="https://itch.io/games" target="_blank" rel="noopener">ゲームを探す →</a></div>
+  <div class="card"><div class="game-icon">🎯</div><h3>CrazyGames</h3><p>オンラインゲーム</p><a href="https://www.crazygames.com/" target="_blank" rel="noopener">ゲームを探す →</a></div>
+  <div class="card"><div class="game-icon">♟️</div><h3>Chess.com</h3><p>オンラインチェス</p><a href="https://www.chess.com/" target="_blank" rel="noopener">遊ぶ →</a></div>
+ </div>
+</section>
+
+<section id="videos" class="page hidden">
+ <h1>🎬 動画</h1>
+ <p>動画サービスの検索結果を表示します。</p>
+ <input id="videoQuery" class="tool-input" placeholder="見たい動画を入力">
+ <button class="primary" onclick="externalSearch('https://www.youtube.com/results?search_query=', 'videoQuery')">YouTubeで検索</button>
+ <div class="card" style="margin-top:15px">
+  <h3>動画サービス</h3>
+  <p><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></p>
+  <p><a href="https://www.nicovideo.jp/" target="_blank" rel="noopener">ニコニコ動画</a></p>
+  <p><a href="https://www.twitch.tv/" target="_blank" rel="noopener">Twitch</a></p>
+ </div>
+</section>
+
+<section id="tools" class="page hidden">
+ <h1>🛠 便利ツール</h1>
+ <div class="grid">
+  <div class="card">
+   <h3>電卓</h3>
+   <input id="calcInput" class="tool-input" placeholder="例: 120+350*2">
+   <button class="primary" onclick="calculate()">計算する</button>
+   <div id="calcResult" class="result"></div>
+  </div>
+  <div class="card">
+   <h3>文字数カウント</h3>
+   <textarea id="textInput" class="tool-input" rows="4" placeholder="文章を入力してください"></textarea>
+   <div id="textCount">0文字</div>
+  </div>
+  <div class="card">
+   <h3>単位変換（km → m）</h3>
+   <input id="kmInput" type="number" class="tool-input" placeholder="km">
+   <button class="primary" onclick="convertKm()">変換する</button>
+   <div id="kmResult" class="result"></div>
+  </div>
+  <div class="card">
+   <h3>タイマー</h3>
+   <input id="timerInput" type="number" class="tool-input" value="60" min="1">
+   <div id="timerDisplay" class="result">60秒</div>
+   <div class="actions">
+    <button class="primary" onclick="startTimer()">開始</button>
+    <button class="secondary" onclick="stopTimer()">停止</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="weather" class="page hidden">
+ <h1>🌤 天気</h1>
+ <p>Open-Meteoの天気APIを利用します。APIキーは不要です。</p>
+ <input id="cityInput" class="tool-input" value="福岡市" placeholder="都市名">
+ <button class="primary" onclick="loadWeather()">天気を調べる</button>
+ <div id="weatherResult" class="card" style="margin-top:15px">
+  都市名を入力してください。
+ </div>
+</section>
+
+<section id="sports" class="page hidden">
+ <h1>⚽ スポーツ</h1>
+ <p>スポーツニュースや試合情報を探せます。</p>
+ <div class="grid">
+  <div class="card"><h3>⚽ サッカー</h3><a href="https://www.jleague.jp/" target="_blank" rel="noopener">Jリーグ →</a></div>
+  <div class="card"><h3>⚾ 野球</h3><a href="https://npb.jp/" target="_blank" rel="noopener">日本野球機構 →</a></div>
+  <div class="card"><h3>🏀 バスケット</h3><a href="https://www.bleague.jp/" target="_blank" rel="noopener">B.LEAGUE →</a></div>
+  <div class="card"><h3>🏎️ モータースポーツ</h3><a href="https://www.fia.com/" target="_blank" rel="noopener">FIA →</a></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>スポーツニュース検索</h3>
+  <input id="sportsQuery" class="tool-input" placeholder="例：サッカー 日本代表">
+  <button class="primary" onclick="externalSearch('https://www.google.com/search?q=', 'sportsQuery')">検索</button>
+ </div>
+</section>
+
+<section id="music" class="page hidden">
+ <h1>🎵 音楽</h1>
+ <p>音楽サービスで楽曲やアーティストを検索できます。</p>
+ <input id="musicQuery" class="tool-input" placeholder="曲名・アーティスト名">
+ <div class="actions">
+  <button class="primary" onclick="externalSearch('https://open.spotify.com/search/', 'musicQuery')">Spotify</button>
+  <button class="secondary" onclick="externalSearch('https://music.youtube.com/search?q=', 'musicQuery')">YouTube Music</button>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <a href="https://music.apple.com/jp/" target="_blank" rel="noopener">Apple Music →</a>
+ </div>
+</section>
+
+<section id="learn" class="page hidden">
+ <h1>📚 学習</h1>
+ <p>勉強に役立つ外部サービスと簡単な暗記カードです。</p>
+ <div class="grid">
+  <div class="card"><h3>📖 Wikipedia</h3><a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">調べる →</a></div>
+  <div class="card"><h3>🎓 Khan Academy</h3><a href="https://ja.khanacademy.org/" target="_blank" rel="noopener">学習する →</a></div>
+  <div class="card"><h3>📘 NHK for School</h3><a href="https://www.nhk.or.jp/school/" target="_blank" rel="noopener">学習する →</a></div>
+  <div class="card"><h3>🔎 Google Scholar</h3><a href="https://scholar.google.com/" target="_blank" rel="noopener">論文を探す →</a></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>暗記カード</h3>
+  <input id="question" class="tool-input" placeholder="問題">
+  <input id="answer" class="tool-input" placeholder="答え">
+  <button class="primary" onclick="addFlashcard()">カードを追加</button>
+  <div id="flashcards"></div>
+ </div>
+</section>
+
+<section id="search" class="page hidden">
+ <h1>🔍 検索結果</h1>
+ <div id="searchResults"></div>
+</section>
+
+<footer>
+ <div class="logo">GROWIA<span>NOW</span></div>
+ <p>Everything in One Place.</p>
+ <small>GROWIANOW © 2026</small>
+ <p style="font-size:11px">各外部サービスのコンテンツは各提供元の規約に従って利用します。</p>
+</footer>
+</main>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+
+function showPage(id){
+ pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));
+ document.querySelectorAll('.navbtn').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='news')loadNews();
+ if(id==='weather')loadWeather();
+}
+
+document.querySelectorAll('.navbtn').forEach(b=>
+ b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function externalSearch(url,id){
+ const q=document.getElementById(id).value.trim();
+ if(q)window.open(url+encodeURIComponent(q),'_blank','noopener');
+}
+
+async function loadNews(){
+ const box=document.getElementById('newsList');
+ const home=document.getElementById('homeNews');
+ box.innerHTML='ニュースを取得しています...';
+ const feed='https://www3.nhk.or.jp/rss/news/cat0.xml';
+ try{
+  const url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('通信エラー');
+  const data=await response.json();
+  if(data.status!=='ok'||!data.items?.length)throw new Error('記事がありません');
+  const html=data.items.slice(0,15).map(item=>`
+   <article class="article">
+    <h3><a href="${safeUrl(item.link)}" target="_blank" rel="noopener">${escapeHTML(item.title)}</a></h3>
+    <small>${escapeHTML(item.pubDate||'')}</small>
+   </article>`).join('');
+  box.innerHTML=html;
+  home.innerHTML=data.items.slice(0,5).map(item=>`
+   <article class="article"><h3><a href="${safeUrl(item.link)}"
+   target="_blank" rel="noopener">${escapeHTML(item.title)}</a></h3>
+   <small>${escapeHTML(item.pubDate||'')}</small></article>`).join('');
+ }catch(e){
+  box.innerHTML='<p>ニュースを取得できませんでした。配信元または通信状況を確認してください。</p><a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHKニュースを開く →</a>';
+  home.innerHTML='<a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHKニュースを開く →</a>';
+ }
+}
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+function safeUrl(value){
+ try{
+  const u=new URL(value);
+  return ['https:','http:'].includes(u.protocol)?u.href:'#';
+ }catch{return '#'}
+}
+
+function searchAll(){
+ const q=document.getElementById('globalSearch').value.trim();
+ if(!q)return;
+ document.getElementById('searchResults').innerHTML=`
+  <div class="card">
+   <h3>「${escapeHTML(q)}」の検索</h3>
+   <p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">Googleで検索 →</a></p>
+   <p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">YouTubeで検索 →</a></p>
+   <p><a target="_blank" rel="noopener" href="https://ja.wikipedia.org/w/index.php?search=${encodeURIComponent(q)}">Wikipediaで検索 →</a></p>
+   <p><a target="_blank" rel="noopener" href="https://itch.io/search?q=${encodeURIComponent(q)}">ゲームを検索 →</a></p>
+  </div>`;
+ showPage('search');
+}
+
+function calculate(){
+ const input=document.getElementById('calcInput').value.trim();
+ const out=document.getElementById('calcResult');
+ if(!/^[0-9+\-*/().%\s]+$/.test(input)){
+  out.textContent='数字と計算記号を入力してください';return;
+ }
+ try{
+  const result=Function('"use strict";return ('+input+')')();
+  out.textContent=Number.isFinite(result)?result:'計算できません';
+ }catch{out.textContent='計算式を確認してください';}
+}
+
+document.getElementById('textInput').addEventListener('input',e=>{
+ document.getElementById('textCount').textContent=
+ e.target.value.length+'文字';
+});
+
+function convertKm(){
+ const n=Number(document.getElementById('kmInput').value);
+ document.getElementById('kmResult').textContent=
+ Number.isFinite(n)?(n*1000).toLocaleString()+' m':'入力してください';
+}
+
+let timer=null,remaining=60;
+function startTimer(){
+ stopTimer();
+ remaining=Math.max(1,Math.floor(Number(document.getElementById('timerInput').value)||60));
+ updateTimer();
+ timer=setInterval(()=>{
+  remaining--;updateTimer();
+  if(remaining<=0){stopTimer();alert('タイマー終了！');}
+ },1000);
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function updateTimer(){
+ document.getElementById('timerDisplay').textContent=remaining+'秒';
+}
+
+async function loadWeather(){
+ const box=document.getElementById('weatherResult');
+ const city=document.getElementById('cityInput').value.trim();
+ if(!city){box.textContent='都市名を入力してください';return;}
+ box.textContent='天気を取得中...';
+ try{
+  const geo=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+
+   encodeURIComponent(city)+'&count=1&language=ja&format=json');
+  const gd=await geo.json();
+  if(!gd.results?.length)throw new Error('都市が見つかりません');
+  const place=gd.results[0];
+  const w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+
+   place.latitude+'&longitude='+place.longitude+
+   '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto');
+  const d=await w.json();
+  const c=d.current,day=d.daily;
+  const labels={0:'快晴',1:'おおむね晴れ',2:'一部曇り',3:'曇り',
+   45:'霧',48:'霧',51:'弱い霧雨',53:'霧雨',55:'強い霧雨',
+   61:'弱い雨',63:'雨',65:'強い雨',71:'弱い雪',73:'雪',
+   75:'強い雪',80:'にわか雨',81:'雨',82:'強いにわか雨',
+   95:'雷雨',96:'ひょうを伴う雷雨',99:'強い雷雨'};
+  box.innerHTML=`<h2>${escapeHTML(place.name)}の天気</h2>
+   <div class="result">${c.temperature_2m}℃</div>
+   <h3>${labels[c.weather_code]||'天気情報'}</h3>
+   <p>体感温度：${c.apparent_temperature}℃</p>
+   <p>湿度：${c.relative_humidity_2m}%</p>
+   <p>風速：${c.wind_speed_10m} km/h</p>
+   <hr style="border-color:var(--border)">
+   <h3>今日の予報</h3>
+   <p>最高 ${day.temperature_2m_max[0]}℃ ／ 最低 ${day.temperature_2m_min[0]}℃</p>
+   <small>データ提供：Open-Meteo</small>`;
+ }catch(e){box.textContent='天気情報を取得できませんでした。都市名や通信状況を確認してください。';}
+}
+
+function addFlashcard(){
+ const q=document.getElementById('question').value.trim();
+ const a=document.getElementById('answer').value.trim();
+ if(!q||!a)return alert('問題と答えを入力してください');
+ const card=document.createElement('div');
+ card.className='article';
+ const question=document.createElement('h3');
+ question.textContent=q;
+ const answer=document.createElement('p');
+ answer.textContent=a;
+ answer.hidden=true;
+ const button=document.createElement('button');
+ button.className='secondary';
+ button.textContent='答えを見る';
+ button.onclick=()=>{answer.hidden=!answer.hidden;button.textContent=answer.hidden?'答えを見る':'答えを隠す';};
+ card.append(question,button,answer);
+ document.getElementById('flashcards').prepend(card);
+ document.getElementById('question').value='';
+ document.getElementById('answer').value='';
+}
+
+loadNews();
+</script>
+</body>
+</html>
